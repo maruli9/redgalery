@@ -247,8 +247,8 @@ body{font-family:var(--rb-type)}
 #auction .rb-clock{white-space:nowrap;letter-spacing:0}
 </style>
 <style id="rb-mobile-studio-11">
-.stage:has(#model:not([hidden])){background:radial-gradient(ellipse at 48% 34%,#777b80 0%,#51565c 43%,#30343a 78%,#24272c 100%);overflow:hidden}
-.stage #model{background:transparent;max-width:100%;min-width:0}
+.stage:has(#model:not([hidden])){background:radial-gradient(ellipse at 48% 34%,#303236 0%,#202226 55%,#151619 100%);overflow:hidden}
+.stage #model{background:transparent;max-width:100%;min-width:0;position:relative;z-index:5;opacity:1;filter:none}.stage:has(#model:not([hidden])) :is(.rb-soft-haze,.rb-photo-sign,.rb-haze-title){display:none!important}.stage:has(#model:not([hidden]))::before,.stage:has(#model:not([hidden]))::after{content:none!important}
 @media(max-width:900px){html{overflow-x:clip;overscroll-behavior-x:none}body{max-width:100%;overflow-x:clip;overscroll-behavior-x:none}.wrap{max-width:100%;min-width:0}.top>* ,.footer>* ,.hero>* ,.viewer-grid>* ,.rb-auction-grid>* ,.rb-contact-shell>*{min-width:0}.section-head{flex-wrap:wrap}.section-head p{white-space:normal}.rb-clock{max-width:100%;white-space:normal!important;overflow-wrap:anywhere}.rb-auction-panel{overflow-wrap:anywhere}.details{overflow-wrap:anywhere}.dialog-head{flex-wrap:wrap}.stage{max-width:100%}.rb-legal-nav{max-width:100%}#about .rb-intro-art,#about #rbFormLab{min-width:0;max-width:100%}#about .hero-copy{min-width:0}#about h1{overflow-wrap:anywhere}.rb-nav{min-width:0}.rb-menu{position:static}#menuPanel{right:0;max-width:100%}.footer{gap:12px}.rb-contact-pair{min-width:0}#contact .rb-contact-form{min-width:0}#contact .rb-contact-form label{min-width:0}.rb-flips{grid-template-columns:repeat(4,minmax(0,1fr))}.rb-flips b{letter-spacing:0}.rb-photo-sign{max-width:100%}}
 @media(max-width:760px){.top .rb-nav{flex-wrap:wrap;justify-content:flex-end;gap:4px}.top .rb-nav button{padding:5px 7px}.top .rb-menu #menuToggle{padding:6px 8px;gap:5px}.top .brand{gap:4px}.top .brand-mark{max-width:30vw}.top .rb-author{max-width:100%}#contact .rb-contact-shell,#contact .rb-contact-pair{grid-template-columns:minmax(0,1fr)}#auction .rb-auction-panel{padding:14px}#auction .rb-flips b{font-size:clamp(17px,5vw,25px)}#auction .rb-flips small{letter-spacing:0;font-size:9px}}
 </style>
@@ -279,7 +279,7 @@ body{font-family:var(--rb-type)}
  <div class="viewer-grid">
   <div class="stage"><img id="photo" alt="" hidden=""><canvas tabindex="0" id="model" aria-label="Model 3D. Strzałki obracają, plus i minus zmieniają powiększenie." hidden=""></canvas><p class="stage-message" id="stageMessage" role="status" hidden=""></p></div>
   <div class="details"><div class="kicker" id="category"></div><h2 id="workTitle"></h2><p id="description"></p><div id="views" class="views" role="group" aria-label="Materiały pracy"></div>
-  <div id="modelTools" hidden=""><p>Przeciągnij, aby obrócić. Użyj przycisków lub kółka, aby przybliżyć.</p><div class="model-actions"><button type="button" class="viewer-button" id="zoomIn" aria-label="Przybliż">+</button><button type="button" class="viewer-button" id="zoomOut" aria-label="Oddal">−</button><button type="button" class="viewer-button" id="resetView">Wycentruj</button><label class="viewer-button" for="localModel">Wybierz STL z dysku</label><input id="localModel" type="file" accept=".stl" style="position:absolute;width:1px;height:1px;opacity:0"></div></div>
+  <div id="modelTools" hidden=""><p>Przeciągnij, aby obrócić. Użyj przycisków lub kółka, aby przybliżyć.</p><div class="model-actions"><button type="button" class="viewer-button" id="zoomIn" aria-label="Przybliż">+</button><button type="button" class="viewer-button" id="zoomOut" aria-label="Oddal">−</button><button type="button" class="viewer-button" id="resetView">Wycentruj</button><label class="viewer-button" for="localModel" hidden>Wybierz STL z dysku</label><input id="localModel" hidden type="file" accept=".stl" style="position:absolute;width:1px;height:1px;opacity:0"></div></div>
   </div>
  </div>
 </dialog>
@@ -981,11 +981,13 @@ function makeViewer(target){
  varying vec3 lightNormal;
  void main(){
   vec3 n=normalize(lightNormal);
-  if(!gl_FrontFacing)n=-n;
+  if(n.z>0.)n=-n;
   float key=max(0.,dot(n,normalize(vec3(-.55,.8,-1.))));
   float fill=max(0.,dot(n,normalize(vec3(.8,.25,-.6))));
   float rim=max(0.,dot(n,normalize(vec3(.25,.65,1.))));
-  vec3 color=vec3(.76,.79,.82)*(.43+.48*key+.22*fill)+vec3(.12,.13,.14)*rim;
+  vec3 halfKey=normalize(normalize(vec3(-.55,.8,-1.))+vec3(0.,0.,-1.));
+  float spec=pow(max(0.,dot(n,halfKey)),24.);
+  vec3 color=vec3(.86,.88,.90)*(.32+.68*key+.24*fill)+vec3(.10)*rim+vec3(.12)*spec;
   gl_FragColor=vec4(min(color,vec3(.98)),1.);
  }`);
  gl.linkProgram(program);
