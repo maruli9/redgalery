@@ -296,8 +296,8 @@ body{font-family:var(--rb-type)}
 @media(prefers-reduced-motion:reduce){.rb-signature-copy{transition:none!important}}
 
 #lightbox .stage.rb-signature[data-view=reference][data-format=wide]::before{content:none!important}
-#lightbox .stage.rb-signature[data-view=reference][data-format=narrow]:is([data-side=left],[data-side=right]) #photo{width:var(--ref-width,64%);height:100%;object-fit:contain;filter:drop-shadow(0 10px 12px rgba(0,0,0,.65));
-    border:0.2px solid #777777;}
+#lightbox .stage.rb-signature[data-view=reference][data-format=narrow]:is([data-side=left],[data-side=right]) #photo{width:var(--ref-width,64%);height:100%;object-fit:contain;filter:drop-shadow(var(--shadow-x,0px) var(--shadow-y,10px) var(--shadow-blur,12px) rgba(0,0,0,var(--shadow-opacity,.65)));
+    border:var(--frame-width,.2px) solid var(--frame-color,#777777);}
 #lightbox .stage.rb-signature[data-format=narrow][data-side=right] #photo{left:auto;right:0}
 #lightbox .stage.rb-signature[data-format=narrow][data-side=left] #photo{left:0;right:auto}
 .stage[data-format=narrow] .rb-signature-copy{width:calc(100% - var(--ref-width,64%))}
@@ -947,9 +947,10 @@ function showWork(){
 }
 function showMessage(text){message.textContent=text;message.hidden=!text}
 function cancelModel(){generation++;pending?.abort();pending=null}
+function signatureFrame(stage,cfg){const n=(k,d,min,max)=>Math.max(min,Math.min(max,Number(cfg[k]??d)));for(const [v,k,d,min,max,u] of [['shadow-x','shadowX',0,-30,30,'px'],['shadow-y','shadowY',10,-30,30,'px'],['shadow-blur','shadowBlur',12,0,40,'px'],['frame-width','frameWidth',.2,0,4,'px']])stage.style.setProperty('--'+v,n(k,d,min,max)+u);stage.style.setProperty('--shadow-opacity',n('shadowOpacity',65,0,100)/100);const c=/^#[0-9a-f]{6}$/i.test(cfg.frameColor||'')?cfg.frameColor:'#777777';stage.style.setProperty('--frame-color',c+Math.round(n('frameOpacity',100,0,100)*2.55).toString(16).padStart(2,'0'));}
 function signatureView(item,key){
  const stage=photo.parentElement, cfg=item.presentation||{}, enabled=cfg.enabled!==false, isPhoto=key==='photo', isRef=key==='reference', active=(isPhoto||isRef)&&!stage.classList.contains('rb-amb');
- stage.classList.toggle('rb-signature',active);stage.classList.remove('rb-touch-title');stage.dataset.view=key||'';stage.dataset.side='center';stage.dataset.format='';stage.dataset.mainSide=cfg.mainSide==='right'?'right':'left';stage.style.setProperty('--main-width',Math.max(25,Math.min(65,Number(cfg.mainWidth??38)))+'%');stage.style.setProperty('--main-blur',Math.max(0,Math.min(60,Number(cfg.mainBlur??8)))+'px');stage.style.setProperty('--main-dark',Math.max(0,Math.min(85,Number(cfg.mainDark??35)))/100);
+ signatureFrame(stage,cfg);stage.classList.toggle('rb-signature',active);stage.classList.remove('rb-touch-title');stage.dataset.view=key||'';stage.dataset.side='center';stage.dataset.format='';stage.dataset.mainSide=cfg.mainSide==='right'?'right':'left';stage.style.setProperty('--main-width',Math.max(25,Math.min(65,Number(cfg.mainWidth??38)))+'%');stage.style.setProperty('--main-blur',Math.max(0,Math.min(60,Number(cfg.mainBlur??8)))+'px');stage.style.setProperty('--main-dark',Math.max(0,Math.min(85,Number(cfg.mainDark??35)))/100);
  stage.style.setProperty('--sig-blur',Math.max(0,Math.min(60,Number(cfg.blur??25)))+'px');stage.style.setProperty('--sig-bright',1-Math.max(0,Math.min(85,Number(cfg.dark??45)))/100);
  stage.querySelector('.rb-signature-copy')?.remove();stage.removeAttribute('tabindex');stage.onclick=null;
  if(!active||!enabled||!item.artName?.trim()||(isRef&&cfg.referenceText===false)||(isPhoto&&cfg.mainEnabled===false))return;
