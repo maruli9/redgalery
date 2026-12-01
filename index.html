@@ -281,6 +281,31 @@ body{font-family:var(--rb-type)}
 </details>
 </main>
 <footer class="wrap footer"><a class="brand" href="#top" aria-label="RED BOX — na górę strony"><img class="brand-mark" alt="RED BOX" src="logo.png"></a><a href="#top">Na górę ↑</a><nav class="rb-legal-nav" aria-label="Legal"><button class="rb-legal-link" type="button" data-legal="privacy"></button><span> / </span><button class="rb-legal-link" type="button" data-legal="impressum"></button></nav></footer>
+<style>
+#lightbox .stage.rb-signature:not(.rb-amb){aspect-ratio:5/4;min-height:0;align-self:start;display:block;width:100%;container-type:inline-size}
+#lightbox .stage.rb-signature #photo{width:100%;height:100%;max-height:none;max-width:none;object-fit:contain;position:absolute;inset:0}
+#lightbox .stage.rb-signature[data-side=right] #photo{object-position:right center;width:64%;left:36%}
+#lightbox .stage.rb-signature[data-side=left] #photo{object-position:left center;width:64%;right:36%}
+#lightbox .stage.rb-signature:has(#photo:not([hidden]))::before{filter:blur(var(--sig-blur,25px)) brightness(var(--sig-bright,.55));}
+.rb-signature-copy{position:absolute;z-index:4;inset:0 auto 0 0;width:36%;padding:6% 3%;display:flex;flex-direction:column;align-items:flex-start;color:white;font-family:Raleway,sans-serif;pointer-events:none;overflow:hidden;overflow-wrap:anywhere;white-space:pre-line;font-weight:300;letter-spacing:.13em;background:linear-gradient(90deg,#10101066,transparent)}
+.rb-signature-copy strong{font-size:clamp(12px,4cqw,38px);font-weight:200;letter-spacing:.16em;line-height:1.2}.rb-signature-copy i{width:32px;height:1px;background:#d7433d;margin:12px 0;flex-shrink:0}.rb-signature-copy p{font-size:clamp(9px,1.9cqw,18px);margin:0;line-height:1.5}.rb-signature-copy footer{margin-top:auto;font-size:clamp(10px,2.7cqw,25px);letter-spacing:.15em}.rb-signature-copy footer b{color:#d7433d;font-weight:300}.rb-signature-copy footer p{font-size:clamp(8px,1.4cqw,14px);margin-top:12px}
+.stage[data-side=left] .rb-signature-copy{left:auto;right:0;background:linear-gradient(270deg,#10101066,transparent)}
+.stage[data-view=photo] .rb-signature-copy{opacity:0;transition:opacity .35s ease;backdrop-filter:blur(8px);mask-image:linear-gradient(90deg,#000 80%,transparent);width:38%;padding-right:7%}
+@media(hover:hover){.stage[data-view=photo]:hover .rb-signature-copy{opacity:1}}
+.stage[data-view=photo]:focus-visible .rb-signature-copy,.stage[data-view=photo].rb-touch-title .rb-signature-copy{opacity:1}
+@media(prefers-reduced-motion:reduce){.rb-signature-copy{transition:none!important}}
+
+#lightbox .stage.rb-signature[data-view=reference][data-format=wide]::before{content:none!important}
+#lightbox .stage.rb-signature[data-view=reference][data-format=narrow]:is([data-side=left],[data-side=right]) #photo{width:var(--ref-width,64%);height:100%;object-fit:contain;filter:drop-shadow(0 10px 12px rgba(0,0,0,.65));
+    border:0.2px solid #777777;}
+#lightbox .stage.rb-signature[data-format=narrow][data-side=right] #photo{left:auto;right:0}
+#lightbox .stage.rb-signature[data-format=narrow][data-side=left] #photo{left:0;right:auto}
+.stage[data-format=narrow] .rb-signature-copy{width:calc(100% - var(--ref-width,64%))}
+.stage[data-format=wide] .rb-signature-copy{background:none;color:var(--ref-ink,#252525)}
+.stage[data-view=photo] .rb-signature-copy{width:var(--main-width,38%);backdrop-filter:blur(var(--main-blur,8px));background:linear-gradient(90deg,rgba(0,0,0,var(--main-dark,.35)),transparent);mask-image:linear-gradient(90deg,#000 75%,transparent)}
+.stage[data-view=photo][data-main-side=right] .rb-signature-copy{left:auto;right:0;padding:6% 3% 6% 7%;align-items:flex-end;text-align:right;background:linear-gradient(270deg,rgba(0,0,0,var(--main-dark,.35)),transparent);mask-image:linear-gradient(270deg,#000 75%,transparent)}
+#lightbox .rb-signature-copy footer img{width:min(100%,150px);height:auto;max-height:45px;position:static;object-fit:contain;display:block}
+</style>
 <dialog id="lightbox" aria-labelledby="workTitle">
  <div class="dialog-head"><div class="arrows"><button type="button" class="viewer-button" id="prev" aria-label="Poprzednia praca">←</button><button type="button" class="viewer-button" id="next" aria-label="Następna praca">→</button></div><button type="button" class="viewer-button" id="close" autofocus="">Zamknij ×</button></div>
  <div class="viewer-grid">
@@ -364,7 +389,31 @@ body{font-family:var(--rb-type)}
     },
     "number": 4,
     "desc": "",
-    "reference": "images/sport-04-ref.webp"
+    "reference": "images/sport-04-ref.webp",
+    "artName": "NEXUS",
+    "presentation": {
+      "mainEnabled": true,
+      "mainSide": "right",
+      "mainBlur": 8,
+      "mainDark": 35,
+      "mainWidth": 56,
+      "enabled": true,
+      "referenceText": true,
+      "side": "right",
+      "brand": true,
+      "blur": 12,
+      "dark": 5,
+      "slogan": {
+        "de": "SDFS",
+        "en": "SDFSDF",
+        "pl": "SDFSDFSDF"
+      },
+      "sub": {
+        "de": "SDFS",
+        "en": "",
+        "pl": "SDFSDFSD"
+      }
+    }
   },
   {
     "cat": "sport",
@@ -418,6 +467,25 @@ body{font-family:var(--rb-type)}
         "en": "",
         "pl": ""
       }
+    },
+    "artName": "ABULUS",
+    "presentation": {
+      "enabled": true,
+      "referenceText": true,
+      "side": "right",
+      "brand": true,
+      "blur": 25,
+      "dark": 45,
+      "slogan": {
+        "de": "DSASDASDAD",
+        "en": "",
+        "pl": ""
+      },
+      "sub": {
+        "de": "FGGGGGGG",
+        "en": "",
+        "pl": ""
+      }
     }
   },
   {
@@ -440,7 +508,7 @@ body{font-family:var(--rb-type)}
   {
     "cat": "muzyka",
     "title": "Musik 02",
-    "desc": "what about dimensions",
+    "desc": "A co z wymiarami?",
     "photo": "muzyka/3.png",
     "titles": {
       "de": "Musik 02",
@@ -452,7 +520,27 @@ body{font-family:var(--rb-type)}
       "en": "What about the dimensions?",
       "pl": "A co z wymiarami?"
     },
-    "number": 2
+    "number": 2,
+    "artName": "TEST",
+    "presentation": {
+      "enabled": true,
+      "referenceText": true,
+      "side": "right",
+      "brand": true,
+      "blur": 25,
+      "dark": 45,
+      "slogan": {
+        "de": "SSS",
+        "en": "",
+        "pl": ""
+      },
+      "sub": {
+        "de": "FGGGG",
+        "en": "",
+        "pl": ""
+      }
+    },
+    "reference": "images/muzyka-02-ref.webp"
   },
   {
     "cat": "muzyka",
@@ -786,7 +874,7 @@ const $=id=>document.getElementById(id);
 const translations={"Wszystkie": ["Alle", "All"], "Sport": ["Sport", "Sport"], "Architektura": ["Architektur", "Architecture"], "Muzyka": ["Musik", "Music"], "Abstrakcja": ["Abstraktion", "Abstraction"], "Firmowe": ["Unternehmen", "Corporate"], "Inne": ["Sonstige", "Other"], "Kolekcja": ["Kollektion", "Collection"], "Kolekcja ↓": ["Kollektion ↓", "Collection ↓"], "Autorskie obiekty i projekty 3D": ["Eigenständige Objekte und 3D-Entwürfe", "Original objects and 3D designs"], "Forma ma": ["Form hat", "Form has"], "znaczenie.": ["Bedeutung.", "meaning."], "Statuetki, trofea i figurki projektowane w pracowni RED BOX.": ["Statuetten, Trophäen und Figuren aus dem Atelier RED BOX.", "Statuettes, trophies and figurines designed at the RED BOX studio."], "Zobacz kolekcję": ["Kollektion entdecken", "Explore the collection"], "Na górę ↑": ["Nach oben ↑", "Back to top ↑"], "W tym dziale nie ma jeszcze prac.": ["In dieser Kategorie gibt es noch keine Werke.", "There are no works in this category yet."], "Zamknij ×": ["Schließen ×", "Close ×"], "Zdjęcie": ["Foto", "Photo"], "Zdjęcie referencyjne": ["Referenzfoto", "Reference photo"], "Model 3D": ["3D-Modell", "3D model"], " w kolekcji": [" in der Kollektion", " in the collection"], "Wycentruj": ["Zentrieren", "Center"], "Wybierz STL z dysku": ["STL-Datei auswählen", "Choose STL file"], "Przeciągnij, aby obrócić. Użyj przycisków lub kółka, aby przybliżyć.": ["Zum Drehen ziehen. Mit Tasten oder Mausrad zoomen.", "Drag to rotate. Use buttons or wheel to zoom."], "Zaktualizuj galerię z folderu": ["Galerie aus Ordner aktualisieren", "Update gallery from folder"], "Wybierz główny folder galerii, w którym jest index.html oraz podfoldery kategorii.": ["Wählen Sie den Galerieordner mit index.html und Kategorieordnern.", "Select the gallery folder containing index.html and category folders."], "Folder galerii": ["Galerieordner", "Gallery folder"], "Pobierz zaktualizowany index.html": ["Aktualisierte index.html herunterladen", "Download updated index.html"], "WIEDEŃ": ["WIEN", "VIENNA"], "Temperatura": ["Temperatur", "Temperature"], "Ciśnienie": ["Luftdruck", "Pressure"], "Panel": ["Panel", "Panel"], "Zwiń": ["Einklappen", "Collapse"], "48 h wstecz · 48 h prognozy · linia przerywana": ["48 h Rückblick · 48 h Prognose · gestrichelt", "48 h history · 48 h forecast · dashed line"], "Dane: Open-Meteo": ["Daten: Open-Meteo", "Data: Open-Meteo"], "Wczytywanie pogody…": ["Wetter wird geladen…", "Loading weather…"], "Wybierz folder muzamarka": ["Ordner muzamarka wählen", "Choose muzamarka folder"], "Losowo": ["Zufällig", "Shuffle"], "Utwór": ["Titel", "Track"], "Wybierz folder z muzyką": ["Musikordner auswählen", "Choose music folder"], "Czas utworu": ["Wiedergabezeit", "Track time"], "Burza": ["Gewitter", "Thunderstorm"], "Śnieg": ["Schnee", "Snow"], "Deszcz": ["Regen", "Rain"], "Mgła": ["Nebel", "Fog"], "Silny wiatr": ["Starker Wind", "Strong wind"], "Słonecznie": ["Sonnig", "Sunny"], "Bezchmurna noc": ["Klare Nacht", "Clear night"], "Częściowe zachmurzenie": ["Teilweise bewölkt", "Partly cloudy"], "Pochmurno": ["Bewölkt", "Cloudy"], "Pogoda chwilowo niedostępna": ["Wetter vorübergehend nicht verfügbar", "Weather temporarily unavailable"], "Brak danych wykresu": ["Keine Diagrammdaten", "No chart data"], "Teraz": ["Jetzt", "Now"], "Wczytywanie modelu…": ["Modell wird geladen…", "Loading model…"], "Zdjęcie jest chwilowo niedostępne.": ["Foto vorübergehend nicht verfügbar.", "Photo temporarily unavailable."], "Nie znaleziono pliku STL.": ["STL-Datei nicht gefunden.", "STL file not found."], "Poprzednia praca": ["Vorheriges Werk", "Previous work"], "Następna praca": ["Nächstes Werk", "Next work"], "Przybliż": ["Vergrößern", "Zoom in"], "Oddal": ["Verkleinern", "Zoom out"], "Działy galerii": ["Galeriekategorien", "Gallery categories"], "Materiały pracy": ["Werkansichten", "Work views"], "Odtwórz": ["Abspielen", "Play"], "Pauza": ["Pause", "Pause"], "Poprzedni utwór": ["Vorheriger Titel", "Previous track"], "Następny utwór": ["Nächster Titel", "Next track"], "Studium materiału · The Imbalance": ["Materialstudie · The Imbalance", "Material study · The Imbalance"], "Dwupłaszczyznowa statuetka z czerwonym prześwitem": ["Zweiflächige Statuette mit roter Öffnung", "Two-plane statuette with a red opening"]}; let lang='de'; try{lang=localStorage.getItem('rb-language')||'de'}catch{} if(!['de','en','pl'].includes(lang))lang='de';
 function tr(v){return lang==='pl'?v:(translations[v]?.[lang==='de'?0:1]??v)}
 const categoryNames={sport:['Sport','Sport','Sport'],architektura:['Architektur','Architecture','Architektura'],muzyka:['Musik','Music','Muzyka'],abstrakcja:['Abstraktion','Abstraction','Abstrakcja'],firmowe:['Unternehmen','Corporate','Firmowe'],inne:['Sonstige','Other','Inne']};
-function titleFor(item){return item.titles?.[lang]||item.title||categoryNames[item.cat]?.[['de','en','pl'].indexOf(lang)]||''}
+function titleFor(item){return item.artName?.trim()||item.titles?.[lang]||item.title||categoryNames[item.cat]?.[['de','en','pl'].indexOf(lang)]||''}
 function descFor(item){return item.descriptions?.[lang]??item.desc??''}
 
 const sections={all:'Wszystkie',sport:'Sport',architektura:'Architektura',muzyka:'Muzyka',abstrakcja:'Abstrakcja',firmowe:'Firmowe',inne:'Inne'};
@@ -844,7 +932,7 @@ for(const [key,label] of Object.entries(sections)){
 function showWork(){
  const item=visible[current];
  $('workTitle').textContent=titleFor(item);
- $('category').textContent=tr(sections[item.cat]);
+ $('category').textContent=item.artName?.trim()?(item.titles?.[lang]||item.title):tr(sections[item.cat]);
  $('description').textContent=descFor(item);$('description').hidden=!descFor(item);
  const tabs=[];
  if(item.photo)tabs.push(['photo','Zdjęcie']);
@@ -859,11 +947,31 @@ function showWork(){
 }
 function showMessage(text){message.textContent=text;message.hidden=!text}
 function cancelModel(){generation++;pending?.abort();pending=null}
+function signatureView(item,key){
+ const stage=photo.parentElement, cfg=item.presentation||{}, enabled=cfg.enabled!==false, isPhoto=key==='photo', isRef=key==='reference', active=(isPhoto||isRef)&&!stage.classList.contains('rb-amb');
+ stage.classList.toggle('rb-signature',active);stage.classList.remove('rb-touch-title');stage.dataset.view=key||'';stage.dataset.side='center';stage.dataset.format='';stage.dataset.mainSide=cfg.mainSide==='right'?'right':'left';stage.style.setProperty('--main-width',Math.max(25,Math.min(65,Number(cfg.mainWidth??38)))+'%');stage.style.setProperty('--main-blur',Math.max(0,Math.min(60,Number(cfg.mainBlur??8)))+'px');stage.style.setProperty('--main-dark',Math.max(0,Math.min(85,Number(cfg.mainDark??35)))/100);
+ stage.style.setProperty('--sig-blur',Math.max(0,Math.min(60,Number(cfg.blur??25)))+'px');stage.style.setProperty('--sig-bright',1-Math.max(0,Math.min(85,Number(cfg.dark??45)))/100);
+ stage.querySelector('.rb-signature-copy')?.remove();stage.removeAttribute('tabindex');stage.onclick=null;
+ if(!active||!enabled||!item.artName?.trim()||(isRef&&cfg.referenceText===false)||(isPhoto&&cfg.mainEnabled===false))return;
+ const copy=document.createElement('div');copy.className='rb-signature-copy';const add=(tag,text,parent=copy)=>{const n=document.createElement(tag);n.textContent=text;parent.append(n);return n};add('strong',item.artName);add('i','');
+ if(isRef){add('p',cfg.slogan?.[lang]||'');const foot=add('footer','');if(cfg.brand!==false){const logo=document.querySelector('.footer .brand-mark')?.cloneNode(true);if(logo){logo.removeAttribute('class');foot.append(logo)}}add('p',cfg.sub?.[lang]||'',foot)}
+ stage.append(copy);if(isPhoto){stage.tabIndex=0;stage.onclick=()=>{if(matchMedia('(hover: none)').matches)stage.classList.toggle('rb-touch-title')}}
+}
+function layoutReference(item){
+ const stage=photo.parentElement,cfg=item.presentation||{};
+ if(mode!=='reference'||!photo.naturalHeight)return;
+ const ratio=photo.naturalWidth/photo.naturalHeight, narrow=ratio<1.245;
+ stage.dataset.format=narrow?'narrow':'wide';
+ const copy=stage.querySelector('.rb-signature-copy');
+ stage.dataset.side=narrow&&copy?(cfg.side==='left'?'left':'right'):'center';
+ stage.style.setProperty('--ref-width',Math.min(99,ratio/1.25*100)+'%');
+ if(!narrow&&copy){copy.style.left=cfg.side==='left'?'auto':'0';copy.style.right=cfg.side==='left'?'0':'auto';try{const c=document.createElement('canvas');c.width=20;c.height=20;const g=c.getContext('2d');g.drawImage(photo,0,0,20,20);const d=g.getImageData(cfg.side==='left'?13:0,0,7,20).data;let sum=0;for(let i=0;i<d.length;i+=4)sum+=.2126*d[i]+.7152*d[i+1]+.0722*d[i+2];stage.style.setProperty('--ref-ink',sum/(d.length/4)>135?'#252525':'#fff')}catch{stage.style.setProperty('--ref-ink','#252525')}}
+}
 function showView(key){
  cancelModel();mode=key;
  const item=visible[current];
  $('views').querySelectorAll('button').forEach(tab=>tab.setAttribute('aria-pressed',String(tab.dataset.view===key)));
- rbAmb(photo.parentElement,key==='photo'?item:null);photo.hidden=true;canvas.hidden=true;$('modelTools').hidden=key!=='model';showMessage('');
+ rbAmb(photo.parentElement,key==='photo'?item:null);photo.hidden=true;canvas.hidden=true;$('modelTools').hidden=key!=='model';showMessage('');signatureView(item,key);
  if(key==='model'){
   pending=new AbortController();
   loadModel(fetch(item.model,{signal:pending.signal}).then(response=>{
@@ -871,9 +979,9 @@ function showView(key){
    return response.arrayBuffer();
   }));
  }else if(key){
-  photo.onerror=()=>{photo.hidden=true;showMessage('Zdjęcie jest chwilowo niedostępne.')};
+  photo.onload=()=>{if(mode===key&&key==='reference')layoutReference(item)};photo.onerror=()=>{photo.hidden=true;photo.parentElement.querySelector('.rb-signature-copy')?.remove();showMessage('Zdjęcie jest chwilowo niedostępne.')};
   photo.alt=key==='reference'?tr('Zdjęcie referencyjne')+' — '+titleFor(item):titleFor(item);
-  photo.parentElement.style.setProperty("--rb-lightbox-image",`url(${JSON.stringify(item[key])})`);photo.src=item[key];photo.hidden=false;
+  photo.parentElement.style.setProperty("--rb-lightbox-image",`url(${JSON.stringify(item[key])})`);photo.src=item[key];photo.hidden=false;if(key==='reference'&&photo.complete)layoutReference(item);
  }
 }
 function step(delta){current=(current+delta+visible.length)%visible.length;showWork()}
