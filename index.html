@@ -311,7 +311,7 @@ body{font-family:var(--rb-type)}
  <div class="viewer-grid">
   <div class="stage"><img id="photo" alt="" hidden=""><canvas tabindex="0" id="model" aria-label="Model 3D. Strzałki obracają, plus i minus zmieniają powiększenie." hidden=""></canvas><p class="stage-message" id="stageMessage" role="status" hidden=""></p></div>
   <div class="details"><div class="kicker" id="category"></div><h2 id="workTitle"></h2><p id="description"></p><div id="views" class="views" role="group" aria-label="Materiały pracy"></div>
-  <div id="modelTools" hidden=""><p>Przeciągnij, aby obrócić. Użyj przycisków lub kółka, aby przybliżyć.</p><div class="model-actions"><button type="button" class="viewer-button" id="zoomIn" aria-label="Przybliż">+</button><button type="button" class="viewer-button" id="zoomOut" aria-label="Oddal">−</button><button type="button" class="viewer-button" id="resetView">Wycentruj</button><label class="viewer-button" for="localModel" hidden="">Wybierz STL z dysku</label><input id="localModel" hidden="" type="file" accept=".stl" style="position:absolute;width:1px;height:1px;opacity:0"></div></div>
+  <div id="modelTools" hidden=""><p>Przeciągnij, aby obrócić. Użyj przycisków lub kółka, aby przybliżyć.</p><div class="model-actions"><button type="button" class="viewer-button" id="zoomIn" aria-label="Przybliż">+</button><button type="button" class="viewer-button" id="zoomOut" aria-label="Oddal">−</button><button type="button" class="viewer-button" id="resetView">Wycentruj</button><label class="viewer-button" for="localModel" hidden="">Wybierz STL z dysku</label><input id="localModel" hidden="" type="file" accept=".stl,.glb" style="position:absolute;width:1px;height:1px;opacity:0"></div></div>
   </div>
  </div>
 </dialog>
@@ -384,7 +384,40 @@ body{font-family:var(--rb-type)}
       "en": "",
       "pl": ""
     },
-    "number": 2
+    "number": 2,
+    "model": "models/sport-02-2.glb",
+    "desc": "",
+    "artName": "",
+    "presentation": {
+      "shadowX": 0,
+      "shadowY": 10,
+      "shadowBlur": 12,
+      "shadowOpacity": 65,
+      "frameWidth": 0.2,
+      "frameOpacity": 100,
+      "frameColor": "#777777",
+      "mainEnabled": true,
+      "mainSide": "left",
+      "mainBlur": 8,
+      "mainDark": 35,
+      "mainWidth": 38,
+      "enabled": true,
+      "referenceText": true,
+      "side": "right",
+      "brand": true,
+      "blur": 25,
+      "dark": 45,
+      "slogan": {
+        "de": "",
+        "en": "",
+        "pl": ""
+      },
+      "sub": {
+        "de": "",
+        "en": "",
+        "pl": ""
+      }
+    }
   },
   {
     "cat": "sport",
@@ -717,7 +750,8 @@ body{font-family:var(--rb-type)}
         "pl": "subtelne refleksy symbolizują harmonię natury, muzyki i artystycznej wrażliwości."
       }
     },
-    "reference": "images/sport-06-ref-3.webp"
+    "reference": "images/sport-06-ref-3.webp",
+    "model": "models/sport-06.glb"
   },
   {
     "cat": "abstrakcja",
@@ -767,6 +801,55 @@ body{font-family:var(--rb-type)}
     },
     "photo": "abstrakcja/abstrakcja-04.webp",
     "reference": "images/abstrakcja-04-ref.webp"
+  },
+  {
+    "cat": "sport",
+    "number": 7,
+    "titles": {
+      "de": "Sport 07",
+      "en": "Sport 07",
+      "pl": "Sport 07"
+    },
+    "title": "Sport 07",
+    "descriptions": {
+      "de": "",
+      "en": "",
+      "pl": ""
+    },
+    "desc": "",
+    "artName": "VOLIX",
+    "presentation": {
+      "shadowX": 0,
+      "shadowY": 10,
+      "shadowBlur": 12,
+      "shadowOpacity": 65,
+      "frameWidth": 0.2,
+      "frameOpacity": 100,
+      "frameColor": "#777777",
+      "mainEnabled": true,
+      "mainSide": "right",
+      "mainBlur": 8,
+      "mainDark": 35,
+      "mainWidth": 38,
+      "enabled": true,
+      "referenceText": true,
+      "side": "left",
+      "brand": true,
+      "blur": 25,
+      "dark": 45,
+      "slogan": {
+        "de": "",
+        "en": "",
+        "pl": ""
+      },
+      "sub": {
+        "de": "",
+        "en": "",
+        "pl": ""
+      }
+    },
+    "photo": "sport/sport-07.webp",
+    "reference": "images/sport-07-ref.webp"
   }
 ]
 </script>
@@ -1177,14 +1260,35 @@ async function loadModel(buffer){
  try{
   const data=await buffer;
   if(ticket!==generation||mode!=='model'||!dialog.open)return;
-  const triangles=parseSTL(data);
+  const isGLB=data.byteLength>=12&&new DataView(data).getUint32(0,true)===0x46546c67;
+  const triangles=isGLB?await parseGLB(data):parseSTL(data);
+  if(ticket!==generation||mode!=='model'||!dialog.open)return;
   viewer??=makeViewer(canvas);
   canvas.hidden=false;viewer.setMesh(triangles);showMessage('');
  }catch(error){
   if(ticket!==generation)return;
   canvas.hidden=true;
-  showMessage('Nie udało się otworzyć modelu. '+(location.protocol==='file:'?'Możesz wybrać plik STL z dysku.':error.message));
+  showMessage('Nie udało się otworzyć modelu. '+(location.protocol==='file:'?'Możesz wybrać plik STL lub GLB z dysku.':error.message));
  }
+}
+// GLB geometry is rendered by the same WebGL viewer and studio shader as STL.
+let rbGLTFLoader;
+async function parseGLB(buffer){
+ if(!rbGLTFLoader)rbGLTFLoader=import('https://esm.sh/three@0.160.1/examples/jsm/loaders/GLTFLoader.js').then(m=>new m.GLTFLoader()).catch(e=>{rbGLTFLoader=null;throw Error('Nie udało się wczytać biblioteki GLB. Sprawdź internet.')});
+ const loader=await rbGLTFLoader;
+ const gltf=await new Promise((resolve,reject)=>loader.parse(buffer,new URL('.',location.href).href,resolve,reject));
+ const scene=gltf.scene;scene.updateMatrixWorld(true);
+ const meshes=[];let total=0;
+ scene.traverseVisible(obj=>{if(!obj.isMesh)return;const g=obj.geometry,p=g.getAttribute('position');if(!p)return;const n=g.index?g.index.count:p.count;if(n%3)throw Error('Nieobsługiwana geometria GLB.');meshes.push({obj,g,p,n});total+=n;});
+ if(!total)throw Error('GLB nie zawiera widocznej siatki.');
+ const out=new Float32Array(total*3);let k=0;
+ for(const {obj,g,p,n} of meshes){const m=obj.matrixWorld.elements,flip=obj.matrixWorld.determinant()<0;
+  for(let i=0;i<n;i++){const j=flip&&i%3!==0?(i%3===1?i+1:i-1):i;const v=g.index?g.index.getX(j):j;const x=p.getX(v),y=p.getY(v),z=p.getZ(v);
+   const X=m[0]*x+m[4]*y+m[8]*z+m[12],Y=m[1]*x+m[5]*y+m[9]*z+m[13],Z=m[2]*x+m[6]*y+m[10]*z+m[14];
+   out[k++]=X;out[k++]=-Z;out[k++]=Y;
+  }
+ }
+ return out;
 }
 function parseSTL(buffer){
  const data=new DataView(buffer);
