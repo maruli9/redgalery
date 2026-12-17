@@ -135,6 +135,7 @@ body{font-family:var(--rb-type)}
 @media(max-width:760px){#about h1{font-size:clamp(22px,5vw,34px);letter-spacing:.035em}.section-head h2,.rb-extra h2{font-size:clamp(17px,3.8vw,22px);overflow-wrap:anywhere}}
 </style>
 <style id="rb-gallery-quiet-luxury">
+.rb-image-missing{display:block;position:relative;z-index:5;padding:36px 12px;color:#ddd;text-align:center;background:#292929;font-size:13px}.rb-image-missing[hidden]{display:none!important}.rb-image-failed{min-height:110px}.rb-image-failed .rb-soft-haze,.rb-image-failed .rb-reflect{display:none!important}
 .gallery .card-title{font-family:Raleway,"Segoe UI Light",sans-serif;font-weight:200;font-size:clamp(16px,1.35vw,20px);line-height:1.45;letter-spacing:.045em}
 .gallery .card-meta,.filters button,.details #category,.details .viewer-button{font-family:Raleway,"Segoe UI Light",sans-serif;font-weight:300;letter-spacing:.08em}
 .details #workTitle{font-family:Raleway,"Segoe UI Light",sans-serif;font-weight:200;font-size:clamp(23px,2.4vw,34px);line-height:1.35;letter-spacing:.045em}
@@ -191,8 +192,8 @@ body{font-family:var(--rb-type)}
  <div class="gallery" id="gallery"></div><p id="empty" hidden="">W tym dziale nie ma jeszcze prac.</p>
 </section>
 <section id="contact" class="rb-extra"><h2>Kontakt</h2><div class="rb-contact-shell"><div><div class="rb-contact-kicker">RED BOX / VIENNA / DESIGN STUDIO</div><div class="rb-contact-head" data-rbc="headline"></div><p data-rbc="intro"></p></div><div><form id="rbContactForm" class="rb-contact-form" action="https://formspree.io/f/xppdgrdw" method="POST"><div class="rb-contact-pair"><label><span data-rbc="name"></span><input name="name" autocomplete="name" required=""></label><label><span data-rbc="email"></span><input name="email" type="email" autocomplete="email" required=""></label></div><label><span data-rbc="company"></span><input name="company" autocomplete="organization"></label><label><span data-rbc="type"></span><select name="project" required=""><option value="" data-rbc="choose"></option><option value="statuette" data-rbc="statue"></option><option value="sports trophy" data-rbc="sport"></option><option value="medal" data-rbc="medal"></option><option value="art object" data-rbc="art"></option><option value="custom" data-rbc="custom"></option><option value="other" data-rbc="other"></option></select></label><label><span data-rbc="message"></span><textarea name="message" required=""></textarea></label><input type="text" name="_gotcha" hidden="" tabindex="-1" autocomplete="off"><input type="hidden" name="language" id="rbContactLanguage"><div class="rb-contact-note"><span data-rbc="privacy"></span> <button class="rb-legal-link" type="button" data-legal="privacy"></button></div><button type="submit" data-rbc="send"></button><div id="rbContactStatus" role="status" aria-live="polite"></div></form><div id="rbContactSuccess" class="rb-contact-success" hidden="" role="status" tabindex="-1"><div class="rb-contact-head" data-rbc="thanks"></div><p data-rbc="success"></p></div></div></div></section><section id="links" class="rb-extra"><h2>Przydatne linki</h2><div class="social-window"><div class="social-track"><div class="social-group"><a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="17.5" cy="6.5" r=".8"></circle></svg><span>Instagram</span></a><a href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M14 21v-8h3l.5-4H14V7c0-1 .5-2 2-2h2V2h-3c-3 0-5 2-5 5v2H7v4h3v8"></path></svg><span>Facebook</span></a><a href="https://x.com/" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M3 3h5l13 18h-5zM21 3 3 21"></path></svg><span>X</span></a><a href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="4"></rect><path d="m10 9 5 3-5 3z"></path></svg><span>YouTube</span></a><a href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"></rect><path d="M7 10v7m0-10v.1M11 17v-7m0 3c0-4 6-4 6 0v4"></path></svg><span>LinkedIn</span></a></div><div class="social-group social-copy" aria-hidden="true"><a tabindex="-1" href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="17.5" cy="6.5" r=".8"></circle></svg><span>Instagram</span></a><a tabindex="-1" href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M14 21v-8h3l.5-4H14V7c0-1 .5-2 2-2h2V2h-3c-3 0-5 2-5 5v2H7v4h3v8"></path></svg><span>Facebook</span></a><a tabindex="-1" href="https://x.com/" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M3 3h5l13 18h-5zM21 3 3 21"></path></svg><span>X</span></a><a tabindex="-1" href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="4"></rect><path d="m10 9 5 3-5 3z"></path></svg><span>YouTube</span></a><a tabindex="-1" href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"></rect><path d="M7 10v7m0-10v.1M11 17v-7m0 3c0-4 6-4 6 0v4"></path></svg><span>LinkedIn</span></a></div></div></div></section><details class="sync" id="folderTools" hidden="">
- <summary>Zaktualizuj galerię z folderu</summary>
- <p>Wybierz główny folder galerii, w którym jest index.html oraz podfoldery kategorii.</p>
+ <summary>Sprawdź folder galerii</summary>
+ <p>Wybierz główny folder galerii. Dodawanie i usuwanie projektów wykonuj w Edytorze RED BOX.</p>
  <label>Folder galerii <input id="folderFiles" type="file" webkitdirectory="" multiple=""></label>
  <button id="saveGallery" type="button" class="viewer-button" disabled="">Pobierz zaktualizowany index.html</button>
  <p id="folderStatus" role="status"></p>
@@ -1052,6 +1053,72 @@ body{font-family:var(--rb-type)}
     },
     "photo": "sport/sport-10.webp",
     "reference": "images/sport-10-ref.webp"
+  },
+  {
+    "studio3D": {
+      "background": "#100e0d",
+      "halo": "#555555",
+      "color": "#dce0e6",
+      "gradient": 0,
+      "ambient": 0.32,
+      "key": 0.68,
+      "fill": 0.24,
+      "rim": 0.1,
+      "exposure": 1,
+      "roughness": 0.5,
+      "shine": 0.12,
+      "metal": 0,
+      "shadow": 0,
+      "softness": 0.7,
+      "rotation": 0
+    },
+    "cat": "muzyka",
+    "number": 5,
+    "titles": {
+      "de": "Musik 05",
+      "en": "Music 05",
+      "pl": "Muzyka 05"
+    },
+    "title": "Musik 05",
+    "descriptions": {
+      "de": "",
+      "en": "",
+      "pl": ""
+    },
+    "desc": "",
+    "artName": "SONIC",
+    "presentation": {
+      "shadowX": 0,
+      "shadowY": 10,
+      "shadowBlur": 12,
+      "shadowOpacity": 65,
+      "frameWidth": 0.2,
+      "frameOpacity": 100,
+      "frameColor": "#777777",
+      "mainEnabled": true,
+      "mainSide": "right",
+      "mainBlur": 8,
+      "mainDark": 35,
+      "mainWidth": 38,
+      "enabled": true,
+      "referenceText": false,
+      "side": "right",
+      "brand": true,
+      "blur": 25,
+      "dark": 45,
+      "slogan": {
+        "de": "",
+        "en": "",
+        "pl": ""
+      },
+      "sub": {
+        "de": "",
+        "en": "",
+        "pl": ""
+      }
+    },
+    "photo": "muzyka/muzyka-05.webp",
+    "reference": "images/muzyka-05-ref.webp"
   }
 ]
 </script>
@@ -1331,7 +1398,7 @@ body{font-family:var(--rb-type)}
 </script>
 <script>
 const $=id=>document.getElementById(id);
-const translations={"Wszystkie": ["Alle", "All"], "Sport": ["Sport", "Sport"], "Architektura": ["Architektur", "Architecture"], "Muzyka": ["Musik", "Music"], "Abstrakcja": ["Abstraktion", "Abstraction"], "Firmowe": ["Unternehmen", "Corporate"], "Inne": ["Sonstige", "Other"], "Kolekcja": ["Kollektion", "Collection"], "Kolekcja ↓": ["Kollektion ↓", "Collection ↓"], "Autorskie obiekty i projekty 3D": ["Eigenständige Objekte und 3D-Entwürfe", "Original objects and 3D designs"], "Forma ma": ["Form hat", "Form has"], "znaczenie.": ["Bedeutung.", "meaning."], "Statuetki, trofea i figurki projektowane w pracowni RED BOX.": ["Statuetten, Trophäen und Figuren aus dem Atelier RED BOX.", "Statuettes, trophies and figurines designed at the RED BOX studio."], "Zobacz kolekcję": ["Kollektion entdecken", "Explore the collection"], "Na górę ↑": ["Nach oben ↑", "Back to top ↑"], "W tym dziale nie ma jeszcze prac.": ["In dieser Kategorie gibt es noch keine Werke.", "There are no works in this category yet."], "Zamknij ×": ["Schließen ×", "Close ×"], "Zdjęcie": ["Foto", "Photo"], "Zdjęcie referencyjne": ["Referenzfoto", "Reference photo"], "Model 3D": ["3D-Modell", "3D model"], " w kolekcji": [" in der Kollektion", " in the collection"], "Wycentruj": ["Zentrieren", "Center"], "Wybierz STL z dysku": ["STL-Datei auswählen", "Choose STL file"], "Przeciągnij, aby obrócić. Użyj przycisków lub kółka, aby przybliżyć.": ["Zum Drehen ziehen. Mit Tasten oder Mausrad zoomen.", "Drag to rotate. Use buttons or wheel to zoom."], "Zaktualizuj galerię z folderu": ["Galerie aus Ordner aktualisieren", "Update gallery from folder"], "Wybierz główny folder galerii, w którym jest index.html oraz podfoldery kategorii.": ["Wählen Sie den Galerieordner mit index.html und Kategorieordnern.", "Select the gallery folder containing index.html and category folders."], "Folder galerii": ["Galerieordner", "Gallery folder"], "Pobierz zaktualizowany index.html": ["Aktualisierte index.html herunterladen", "Download updated index.html"], "WIEDEŃ": ["WIEN", "VIENNA"], "Temperatura": ["Temperatur", "Temperature"], "Ciśnienie": ["Luftdruck", "Pressure"], "Panel": ["Panel", "Panel"], "Zwiń": ["Einklappen", "Collapse"], "48 h wstecz · 48 h prognozy · linia przerywana": ["48 h Rückblick · 48 h Prognose · gestrichelt", "48 h history · 48 h forecast · dashed line"], "Dane: Open-Meteo": ["Daten: Open-Meteo", "Data: Open-Meteo"], "Wczytywanie pogody…": ["Wetter wird geladen…", "Loading weather…"], "Wybierz folder muzamarka": ["Ordner muzamarka wählen", "Choose muzamarka folder"], "Losowo": ["Zufällig", "Shuffle"], "Utwór": ["Titel", "Track"], "Wybierz folder z muzyką": ["Musikordner auswählen", "Choose music folder"], "Czas utworu": ["Wiedergabezeit", "Track time"], "Burza": ["Gewitter", "Thunderstorm"], "Śnieg": ["Schnee", "Snow"], "Deszcz": ["Regen", "Rain"], "Mgła": ["Nebel", "Fog"], "Silny wiatr": ["Starker Wind", "Strong wind"], "Słonecznie": ["Sonnig", "Sunny"], "Bezchmurna noc": ["Klare Nacht", "Clear night"], "Częściowe zachmurzenie": ["Teilweise bewölkt", "Partly cloudy"], "Pochmurno": ["Bewölkt", "Cloudy"], "Pogoda chwilowo niedostępna": ["Wetter vorübergehend nicht verfügbar", "Weather temporarily unavailable"], "Brak danych wykresu": ["Keine Diagrammdaten", "No chart data"], "Teraz": ["Jetzt", "Now"], "Wczytywanie modelu…": ["Modell wird geladen…", "Loading model…"], "Zdjęcie jest chwilowo niedostępne.": ["Foto vorübergehend nicht verfügbar.", "Photo temporarily unavailable."], "Nie znaleziono pliku STL.": ["STL-Datei nicht gefunden.", "STL file not found."], "Poprzednia praca": ["Vorheriges Werk", "Previous work"], "Następna praca": ["Nächstes Werk", "Next work"], "Przybliż": ["Vergrößern", "Zoom in"], "Oddal": ["Verkleinern", "Zoom out"], "Działy galerii": ["Galeriekategorien", "Gallery categories"], "Materiały pracy": ["Werkansichten", "Work views"], "Odtwórz": ["Abspielen", "Play"], "Pauza": ["Pause", "Pause"], "Poprzedni utwór": ["Vorheriger Titel", "Previous track"], "Następny utwór": ["Nächster Titel", "Next track"], "Studium materiału · The Imbalance": ["Materialstudie · The Imbalance", "Material study · The Imbalance"], "Dwupłaszczyznowa statuetka z czerwonym prześwitem": ["Zweiflächige Statuette mit roter Öffnung", "Two-plane statuette with a red opening"]}; let lang='de'; try{lang=localStorage.getItem('rb-language')||'de'}catch{} if(!['de','en','pl'].includes(lang))lang='de';
+const translations={"Wszystkie": ["Alle", "All"], "Sport": ["Sport", "Sport"], "Architektura": ["Architektur", "Architecture"], "Muzyka": ["Musik", "Music"], "Abstrakcja": ["Abstraktion", "Abstraction"], "Firmowe": ["Unternehmen", "Corporate"], "Inne": ["Sonstige", "Other"], "Kolekcja": ["Kollektion", "Collection"], "Kolekcja ↓": ["Kollektion ↓", "Collection ↓"], "Autorskie obiekty i projekty 3D": ["Eigenständige Objekte und 3D-Entwürfe", "Original objects and 3D designs"], "Forma ma": ["Form hat", "Form has"], "znaczenie.": ["Bedeutung.", "meaning."], "Statuetki, trofea i figurki projektowane w pracowni RED BOX.": ["Statuetten, Trophäen und Figuren aus dem Atelier RED BOX.", "Statuettes, trophies and figurines designed at the RED BOX studio."], "Zobacz kolekcję": ["Kollektion entdecken", "Explore the collection"], "Na górę ↑": ["Nach oben ↑", "Back to top ↑"], "W tym dziale nie ma jeszcze prac.": ["In dieser Kategorie gibt es noch keine Werke.", "There are no works in this category yet."], "Zamknij ×": ["Schließen ×", "Close ×"], "Zdjęcie": ["Foto", "Photo"], "Zdjęcie referencyjne": ["Referenzfoto", "Reference photo"], "Model 3D": ["3D-Modell", "3D model"], " w kolekcji": [" in der Kollektion", " in the collection"], "Wycentruj": ["Zentrieren", "Center"], "Wybierz STL z dysku": ["STL-Datei auswählen", "Choose STL file"], "Przeciągnij, aby obrócić. Użyj przycisków lub kółka, aby przybliżyć.": ["Zum Drehen ziehen. Mit Tasten oder Mausrad zoomen.", "Drag to rotate. Use buttons or wheel to zoom."], "Sprawdź folder galerii": ["Galerie aus Ordner aktualisieren", "Update gallery from folder"], "Wybierz główny folder galerii. Dodawanie i usuwanie projektów wykonuj w Edytorze RED BOX.": ["Wählen Sie den Galerieordner mit index.html und Kategorieordnern.", "Select the gallery folder containing index.html and category folders."], "Folder galerii": ["Galerieordner", "Gallery folder"], "Pobierz zaktualizowany index.html": ["Aktualisierte index.html herunterladen", "Download updated index.html"], "WIEDEŃ": ["WIEN", "VIENNA"], "Temperatura": ["Temperatur", "Temperature"], "Ciśnienie": ["Luftdruck", "Pressure"], "Panel": ["Panel", "Panel"], "Zwiń": ["Einklappen", "Collapse"], "48 h wstecz · 48 h prognozy · linia przerywana": ["48 h Rückblick · 48 h Prognose · gestrichelt", "48 h history · 48 h forecast · dashed line"], "Dane: Open-Meteo": ["Daten: Open-Meteo", "Data: Open-Meteo"], "Wczytywanie pogody…": ["Wetter wird geladen…", "Loading weather…"], "Wybierz folder muzamarka": ["Ordner muzamarka wählen", "Choose muzamarka folder"], "Losowo": ["Zufällig", "Shuffle"], "Utwór": ["Titel", "Track"], "Wybierz folder z muzyką": ["Musikordner auswählen", "Choose music folder"], "Czas utworu": ["Wiedergabezeit", "Track time"], "Burza": ["Gewitter", "Thunderstorm"], "Śnieg": ["Schnee", "Snow"], "Deszcz": ["Regen", "Rain"], "Mgła": ["Nebel", "Fog"], "Silny wiatr": ["Starker Wind", "Strong wind"], "Słonecznie": ["Sonnig", "Sunny"], "Bezchmurna noc": ["Klare Nacht", "Clear night"], "Częściowe zachmurzenie": ["Teilweise bewölkt", "Partly cloudy"], "Pochmurno": ["Bewölkt", "Cloudy"], "Pogoda chwilowo niedostępna": ["Wetter vorübergehend nicht verfügbar", "Weather temporarily unavailable"], "Brak danych wykresu": ["Keine Diagrammdaten", "No chart data"], "Teraz": ["Jetzt", "Now"], "Wczytywanie modelu…": ["Modell wird geladen…", "Loading model…"], "Zdjęcie jest chwilowo niedostępne.": ["Foto vorübergehend nicht verfügbar.", "Photo temporarily unavailable."], "Nie znaleziono pliku STL.": ["STL-Datei nicht gefunden.", "STL file not found."], "Poprzednia praca": ["Vorheriges Werk", "Previous work"], "Następna praca": ["Nächstes Werk", "Next work"], "Przybliż": ["Vergrößern", "Zoom in"], "Oddal": ["Verkleinern", "Zoom out"], "Działy galerii": ["Galeriekategorien", "Gallery categories"], "Materiały pracy": ["Werkansichten", "Work views"], "Odtwórz": ["Abspielen", "Play"], "Pauza": ["Pause", "Pause"], "Poprzedni utwór": ["Vorheriger Titel", "Previous track"], "Następny utwór": ["Nächster Titel", "Next track"], "Studium materiału · The Imbalance": ["Materialstudie · The Imbalance", "Material study · The Imbalance"], "Dwupłaszczyznowa statuetka z czerwonym prześwitem": ["Zweiflächige Statuette mit roter Öffnung", "Two-plane statuette with a red opening"]}; let lang='de'; try{lang=localStorage.getItem('rb-language')||'de'}catch{} if(!['de','en','pl'].includes(lang))lang='de';
 function tr(v){return lang==='pl'?v:(translations[v]?.[lang==='de'?0:1]??v)}
 const categoryNames={sport:['Sport','Sport','Sport'],architektura:['Architektur','Architecture','Architektura'],muzyka:['Musik','Music','Muzyka'],abstrakcja:['Abstraktion','Abstraction','Abstrakcja'],firmowe:['Unternehmen','Corporate','Firmowe'],inne:['Sonstige','Other','Inne']};
 function titleFor(item){return item.artName?.trim()||item.titles?.[lang]||item.title||categoryNames[item.cat]?.[['de','en','pl'].indexOf(lang)]||''}
@@ -1341,9 +1408,6 @@ const sections={all:'Wszystkie',sport:'Sport',architektura:'Architektura',muzyka
 function numbered(items){const used={};return items.map(item=>{const set=used[item.cat]??=new Set();let n=Number(item.number);if(!Number.isInteger(n)||n<1||set.has(n)){n=1;while(set.has(n))n++}set.add(n);const names=categoryNames[item.cat];if(!names)return item;const titles=Object.fromEntries(['de','en','pl'].map((l,i)=>[l,names[i]+' '+String(n).padStart(2,'0')]));return {...item,number:n,titles,title:titles.de}})}
 const works=numbered(JSON.parse($('works').textContent));
 const initialWorks=works.slice();
-const pageSource='<!doctype html>\n'+document.documentElement.outerHTML;
-const unavailable=new Set();
-let synchronized=null;
 const gallery=$('gallery'),dialog=$('lightbox'),photo=$('photo'),canvas=$('model'),message=$('stageMessage');
 let active='all', visible=[], current=0, mode='', origin, pending, generation=0, viewer;
 
@@ -1358,26 +1422,28 @@ function rbAmb(el,item){const a=item?.ambiente;el.classList.toggle('rb-amb',!!a&
 function rbContact(el){const sh=document.createElement('span');sh.className='rb-contact';sh.setAttribute('aria-hidden','true');el.append(sh);}
 const rbCardCache=new WeakMap();
 function renderGallery(){
- visible=works.filter(item=>!unavailable.has(item)&&(active==='all'||item.cat===active));
+ visible=works.filter(item=>(active==='all'||item.cat===active));
  $('filters').querySelectorAll('button').forEach(el=>el.setAttribute('aria-pressed',String(el.dataset.cat===active)));
  $('count').textContent=visible.length+tr(' w kolekcji');
  $('empty').hidden=visible.length>0;
  gallery.replaceChildren(...visible.map(item=>{
-  const cached=rbCardCache.get(item);if(cached){cached.querySelector('.card-meta').textContent=tr(sections[item.cat])+(item.model?' · '+tr('Model 3D'):'');cached.querySelector('.card-title').textContent=titleFor(item);return cached;}
-  const card=button('',()=>{origin=card;visible=works.filter(work=>!unavailable.has(work)&&(active==='all'||work.cat===active));current=visible.indexOf(item);if(current<0)return;dialog.showModal();showWork()});
+  const cached=rbCardCache.get(item);if(cached){cached.querySelector('.card-meta').textContent=tr(sections[item.cat])+(item.model?' · '+tr('Model 3D'):'');cached.querySelector('.card-title').textContent=titleFor(item);const warning=cached.querySelector('.rb-image-missing');if(warning)warning.textContent=tr('Zdjęcie jest chwilowo niedostępne.');return cached;}
+  const card=button('',()=>{origin=card;visible=works.filter(work=>(active==='all'||work.cat===active));current=visible.indexOf(item);if(current<0)return;dialog.showModal();showWork()});
   card.className='card';
   if(item.photo||item.reference){
    const image=document.createElement('img');
-   image.className='card-img';image.src=item.photo||item.reference;image.alt='';
+   image.className='card-img';image.alt='';
    image.loading='lazy';image.decoding='async';
    if(item.width&&item.height){image.width=item.width;image.height=item.height}
+   const cover=document.createElement("span");cover.className="rb-gallery-cover";if(item.ambiente&&item.ambiente.theme!=="off"&&item.photo){rbAmb(cover,item);}
+   const notice=document.createElement('span');notice.className='rb-image-missing';notice.hidden=true;notice.textContent=tr('Zdjęcie jest chwilowo niedostępne.');
+   let triedReference=!item.photo||!item.reference||item.reference===item.photo;
    image.addEventListener('error',()=>{
-    if(!card.isConnected)return;
-    unavailable.add(item);card.remove();
-    $('count').textContent=gallery.children.length+tr(' w kolekcji');
-    $('empty').hidden=gallery.children.length>0;
-   },{once:true});
-   const cover=document.createElement("span");cover.className="rb-gallery-cover";if(item.ambiente&&item.ambiente.theme!=="off"&&item.photo){rbAmb(cover,item);}cover.append(image);card.append(cover);
+    if(!triedReference){triedReference=true;image.removeAttribute('width');image.removeAttribute('height');image.src=item.reference;return}
+    image.style.display='none';notice.hidden=false;cover.classList.add('rb-image-failed');
+   });
+   image.addEventListener('load',()=>{image.style.removeProperty('display');notice.hidden=true;cover.classList.remove('rb-image-failed')});
+   cover.append(image,notice);card.append(cover);image.src=item.photo||item.reference;
   }
   const body=document.createElement('span');body.className='card-body';
   const meta=document.createElement('span');meta.className='card-meta';meta.textContent=tr(sections[item.cat])+(item.model?' · '+tr('Model 3D'):'');
@@ -1448,7 +1514,7 @@ function showView(key){
 function step(delta){current=(current+delta+visible.length)%visible.length;showWork()}
 $('prev').onclick=()=>step(-1);$('next').onclick=()=>step(1);$('close').onclick=()=>dialog.close();
 dialog.addEventListener('click',event=>{if(event.target===dialog)dialog.close()});
-dialog.addEventListener('close',()=>{cancelModel();canvas.hidden=true;photo.removeAttribute('src');origin?.focus();visible=works.filter(work=>!unavailable.has(work)&&(active==='all'||work.cat===active));});
+dialog.addEventListener('close',()=>{cancelModel();canvas.hidden=true;photo.removeAttribute('src');origin?.focus();visible=works.filter(work=>(active==='all'||work.cat===active));});
 dialog.addEventListener('keydown',event=>{
  if(event.target===canvas||event.target===$('localModel'))return;
  if(event.key==='ArrowRight'||event.key==='ArrowLeft'){event.preventDefault();step(event.key==='ArrowRight'?1:-1)}
@@ -1660,67 +1726,22 @@ async function addAvailableAwards(){
   return {...item,reference,model:modelAvailable||location.protocol==='file:'?model:null};
  }));
  const additions=results.filter(Boolean);
- if(!additions.length||synchronized)return;
- const update=()=>{works.splice(0,works.length,...numbered([...works,...additions.filter(a=>!works.some(w=>w.model&&w.model===a.model))]));renderGallery()};
+ if(!additions.length)return;
+ const update=()=>{works.splice(0,works.length,...numbered([...works,...additions.filter(a=>!works.some(w=>(a.model&&w.model===a.model)||(a.reference&&(w.reference===a.reference||w.photo===a.reference))))]));renderGallery()};
  if(dialog.open)dialog.addEventListener('close',update,{once:true});
  else update();
 }
-function scanGallery(files,baseline,cover){
- const imagePattern=/\.(jpe?g|png|webp|avif|gif)$/i;
- const known=new Map(baseline.filter(item=>item.photo).map(item=>[item.photo,item]));
- const found=new Map();
- for(const file of files){
-  const parts=file.webkitRelativePath.split('/').slice(1);
-  const category=parts[0];
-  if(parts.length<2||category==='all'||!Object.hasOwn(sections,category)||!imagePattern.test(file.name))continue;
-  const path=parts.map(encodeURIComponent).join('/');
-  if(path===cover&&!known.has(path))continue;
-  const title=file.name.replace(imagePattern,'').replace(/[-_]+/g,' ').trim()||file.name;
-  found.set(path,known.get(path)??{cat:category,title,photo:path});
- }
- const retained=baseline.filter(item=>!item.photo||found.has(item.photo));
- return [...retained,...[...found.entries()].filter(([path])=>!known.has(path)).map(([,item])=>item)
-  .sort((a,b)=>a.title.localeCompare(b.title,'pl',{numeric:true}))];
-}
 if(location.protocol==='file:'){
  $('folderTools').hidden=false;
+ $('saveGallery').hidden=true;
  $('folderFiles').addEventListener('change',event=>{
-  const files=[...event.target.files];
-  if(!files.length)return;
+  const files=[...event.target.files];if(!files.length)return;
   if(!files.some(file=>/^[^/]+\/index\.html$/i.test(file.webkitRelativePath))){
-   $('folderStatus').textContent='Wybierz główny folder zawierający index.html.';
-   return;
+   $('folderStatus').textContent='Wybierz główny folder zawierający index.html.';return;
   }
-  const cover=document.querySelector('.hero img').getAttribute('src');
-  synchronized=numbered(scanGallery(files,initialWorks,cover));
-  const hasCover=files.some(file=>file.webkitRelativePath.split('/').slice(1).map(encodeURIComponent).join('/')===cover);
-  const fallback=synchronized.find(item=>item.photo);
-  const hero=document.querySelector('.hero figure');
-  if(!hasCover&&fallback){
-   const picture=hero.querySelector('img');
-   picture.setAttribute('src',fallback.photo);picture.alt=fallback.title;
-   hero.querySelector('figcaption').textContent=fallback.title;
-  }
-  if(!hasCover&&!fallback)hero.hidden=true;
-  const extra=works.filter(item=>!item.photo&&!synchronized.includes(item));
-  works.splice(0,works.length,...synchronized,...extra);
-  unavailable.clear();
-  renderGallery();
-  const oldPaths=new Set(initialWorks.map(item=>item.photo));
-  const newPaths=new Set(synchronized.map(item=>item.photo));
-  const added=synchronized.filter(item=>item.photo&&!oldPaths.has(item.photo)).length;
-  const removed=initialWorks.filter(item=>item.photo&&!newPaths.has(item.photo)).length;
-  $('folderStatus').textContent='Dodane: '+added+' · Usunięte z galerii: '+removed+'.';
-  $('saveGallery').disabled=false;
- });
- $('saveGallery').addEventListener('click',()=>{
-  if(!synchronized)return;
-  const page=new DOMParser().parseFromString(pageSource,'text/html');
-  page.getElementById('works').textContent='\n'+JSON.stringify(synchronized,null,2).replace(/</g,'\\u003c')+'\n';
-  page.querySelector('.hero figure').replaceWith(document.querySelector('.hero figure').cloneNode(true));
-  const url=URL.createObjectURL(new Blob(['<!doctype html>\n'+page.documentElement.outerHTML],{type:'text/html;charset=utf-8'}));
-  const link=document.createElement('a');link.href=url;link.download='index.html';
-  document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);
+  const diskPaths=new Set(files.map(f=>f.webkitRelativePath.split('/').slice(1).map(encodeURIComponent).join('/')));
+  const missing=[...new Set(initialWorks.flatMap(w=>[w.photo,w.reference,w.model].filter(Boolean)))].filter(p=>!diskPaths.has(p));
+  $('folderStatus').textContent='Brakujące pliki projektów: '+missing.length+(missing.length?' · '+missing.join(', '):'')+' · Katalog bez zmian. Dodawaj i usuwaj w edytorze.';
  });
 }
 function applyLanguage(){document.documentElement.lang=lang;document.title='RED BOX — '+tr('Kolekcja');document.querySelectorAll('#languages button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.lang===lang)));document.querySelectorAll('#filters button').forEach(b=>b.textContent=tr(sections[b.dataset.cat]));renderGallery();if(dialog.open)showWork();const cover=works.find(x=>x.photo===document.querySelector('.hero img').getAttribute('src'));if(cover)document.querySelector('.hero figcaption').textContent=titleFor(cover);localize(document.body);}
